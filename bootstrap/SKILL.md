@@ -70,7 +70,8 @@ Based on collected information, generate files from templates in `bootstrap/temp
 │   │   │   ├── validate.md
 │   │   │   ├── code-review.md
 │   │   │   ├── code-review-fix.md
-│   │   │   └── execution-report.md
+│   │   │   ├── execution-report.md
+│   │   │   └── system-review.md
 │   │   ├── github_bug_fix/
 │   │   │   ├── rca.md
 │   │   │   └── implement-fix.md

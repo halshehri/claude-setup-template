@@ -88,6 +88,7 @@ After setup, these slash commands are available:
 | `/core_piv_loop:execute` | Execute a plan |
 | `/validation:validate` | Run tests, lint, build |
 | `/validation:code-review` | Pre-commit code review |
+| `/validation:system-review` | Review plan vs execution, propose process improvements |
 | `/github_bug_fix:rca` | Root cause analysis |
 | `/github_bug_fix:implement-fix` | Implement bug fix |
 | `/commit` | Create conventional commit |
@@ -105,7 +106,8 @@ After setup, these slash commands are available:
 # 3. Review the plan
 # (Check .agents/plans/add-user-authentication.md)
 
-# 4. Execute the plan
+# 4. Clear the session, then execute the plan with fresh context
+/clear
 /core_piv_loop:execute .agents/plans/add-user-authentication.md
 
 # 5. Validate

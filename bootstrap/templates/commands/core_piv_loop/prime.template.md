@@ -23,7 +23,7 @@ git ls-files | head -100
 ### 2. Read Core Documentation
 
 - Read root `CLAUDE.md`
-- Read `.claude/PRD.md` if exists
+- Read `.claude/PRD.md` (or similar spec file) if it exists
 - Read `README.md` files
 
 ### 3. If Services Specified
@@ -32,6 +32,7 @@ For each service in `$ARGUMENTS`:
 - Read `{service}/CLAUDE.md`
 - List directory structure
 - Identify entry points and key files
+- Read key model/schema definitions and database migration files if applicable
 - Check for uncommitted changes
 
 ### 4. Check Current State

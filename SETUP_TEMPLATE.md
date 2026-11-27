@@ -97,7 +97,8 @@ project-root/
 │   │   │   ├── validate.md        # /validation:validate
 │   │   │   ├── code-review.md     # /validation:code-review
 │   │   │   ├── code-review-fix.md # /validation:code-review-fix
-│   │   │   └── execution-report.md# /validation:execution-report
+│   │   │   ├── execution-report.md# /validation:execution-report
+│   │   │   └── system-review.md   # /validation:system-review
 │   │   ├── github_bug_fix/
 │   │   │   ├── rca.md             # /github_bug_fix:rca
 │   │   │   └── implement-fix.md   # /github_bug_fix:implement-fix
@@ -515,241 +516,18 @@ Use `/core_piv_loop:plan-feature "{description}"` to create an implementation pl
 
 #### `.claude/commands/core_piv_loop/plan-feature.md`
 
-```markdown
----
-description: Create a comprehensive implementation plan for a feature
----
-
-# Plan Feature
-
-Transform a feature request into a comprehensive implementation plan.
-
-## Arguments
-`$ARGUMENTS` - Feature description (required)
-
-## Core Principle
-**No code in this phase.** Create a context-rich plan that enables single-pass implementation.
-
-## Planning Process
-
-### Phase 1: Feature Understanding
-- What core problem is being solved?
-- Feature type: New | Enhancement | Refactor | Bug Fix
-- Create user story: "As a {user}, I want {action}, so that {benefit}"
-
-### Phase 2: Identify Affected Services
-Determine which services this feature impacts and why.
-
-### Phase 3: Codebase Analysis
-For each affected service:
-- Find similar implementations (patterns to follow)
-- Identify files to modify
-- Identify files to create
-- Note integration points between services
-
-### Phase 4: External Research (if needed)
-- Check documentation for libraries/frameworks
-- Research best practices for the pattern
-
-### Phase 5: Create Implementation Plan
-Save to: `.agents/plans/{kebab-case-feature-name}.md`
-
-## Plan Template
-
-```markdown
-# Feature: {Feature Name}
-
-## Overview
-**Description**: {Detailed description}
-**Type**: {New Feature | Enhancement | Bug Fix | Refactor}
-**Created**: {date}
-
-## User Story
-As a {user type},
-I want to {action},
-So that {benefit}.
-
-## Affected Services
-- [ ] `{service1}` - {why affected}
-- [ ] `{service2}` - {why affected}
-
-## Prerequisites
-- [ ] {Any setup or dependencies needed}
-
----
-
-## Context References
-
-### Files to Read Before Implementing
-| File | Reason |
-|------|--------|
-| `{path}` | {Pattern to follow} |
-| `{path}` | {Integration point} |
-
-### Patterns to Follow
-{Specific code patterns observed in the codebase}
-
-### External Documentation
-- {Link to relevant docs}
-
----
-
-## Implementation Tasks
-
-### Phase 1: {Service/Component Name}
-
-#### Task 1.1: {ACTION} `{target_file}`
-**Type**: {Create | Modify}
-**Description**: {What to do}
-
-**Implementation Details**:
-- {Specific detail}
-- {Specific detail}
-
-**Pattern Reference**: `{file}:{line-range}`
-
-**Validation**:
-```bash
-{command to verify this task}
-```
-
-#### Task 1.2: {ACTION} `{target_file}`
-...
-
-### Phase 2: {Next Service/Component}
-...
-
----
-
-## Validation Commands
-
-### Per-Service Validation
-```bash
-# {service1}
-cd {service1} && npm test && npm run lint
-
-# {service2}
-cd {service2} && pytest
-```
-
-### Integration Validation
-```bash
-{Commands to test integration}
-```
-
----
-
-## Acceptance Criteria
-- [ ] {Criterion 1}
-- [ ] {Criterion 2}
-- [ ] All validation commands pass
-- [ ] Code reviewed with `/validation:code-review`
-
----
-
-## Rollback Plan
-{How to undo if something goes wrong}
-
-## Notes
-{Any additional context or decisions made}
-```
-
-## After Creating Plan
-Inform user: "Plan created at `.agents/plans/{name}.md`. Review it, then run `/core_piv_loop:execute .agents/plans/{name}.md`"
-```
+Full content: [`bootstrap/templates/commands/core_piv_loop/plan-feature.template.md`](bootstrap/templates/commands/core_piv_loop/plan-feature.template.md).
+Six phases: feature understanding → codebase intelligence (stop and clarify ambiguities) → external research → strategic thinking (edge cases, races) → plan with IMPLEMENT/PATTERN/IMPORTS/GOTCHA/VALIDATE per task, testing strategy, 5 validation levels, requirement trace → self-check against the PRD. Ends with a confidence score and tells you to `/clear` before executing.
 
 #### `.claude/commands/core_piv_loop/execute.md`
 
-```markdown
----
-description: Execute an implementation plan task by task with validation
----
+Full content: [`bootstrap/templates/commands/core_piv_loop/execute.template.md`](bootstrap/templates/commands/core_piv_loop/execute.template.md).
+Run in a cleared session. Reads the whole plan, validates its references, runs tasks in order with each task's VALIDATE, implements the testing strategy, runs every validation level, and reports divergences for `/validation:system-review`.
 
-# Execute: Implement from Plan
+#### `.claude/commands/validation/system-review.md`
 
-Execute an implementation plan created by `/core_piv_loop:plan-feature`.
-
-## Arguments
-`$ARGUMENTS` - Path to plan file (e.g., `.agents/plans/add-user-auth.md`)
-
-## Pre-Execution Checklist
-- [ ] Plan file exists and is readable
-- [ ] User has reviewed and approved the plan
-- [ ] On correct git branch
-
-## Execution Process
-
-### 1. Load Plan
-- Read the ENTIRE plan file
-- Parse affected services
-- Note validation commands
-
-### 2. Load Service Context
-For each affected service, read:
-- `{service}/CLAUDE.md`
-- Key files referenced in plan
-
-### 3. Execute Tasks Sequentially
-For each task in the plan:
-1. Read the task specification
-2. Read pattern reference files
-3. Implement the change
-4. Run task's validation command
-5. Fix any issues before proceeding
-6. Mark task complete in your tracking
-
-### 4. Per-Phase Validation
-After completing each phase:
-```bash
-cd {service} && npm test  # or appropriate test command
-```
-
-### 5. Final Validation
-Run all validation commands from the plan.
-
-## Error Handling
-- If a task fails validation, fix before proceeding
-- If blocked, document the blocker and ask user for guidance
-- Do not skip tasks without user approval
-
-## Output Report
-
-```markdown
-## Execution Report: {feature-name}
-
-### Summary
-- Plan: `{plan-path}`
-- Status: {Complete | Partial | Blocked}
-- Duration: {start to end}
-
-### Completed Tasks
-- [x] Task 1.1: {description}
-- [x] Task 1.2: {description}
-- [ ] Task 2.1: {description} - {reason if incomplete}
-
-### Files Created
-| File | Purpose |
-|------|---------|
-| `{path}` | {description} |
-
-### Files Modified
-| File | Changes |
-|------|---------|
-| `{path}` | {summary of changes} |
-
-### Validation Results
-```
-{output of validation commands}
-```
-
-### Issues Encountered
-{Any problems and how they were resolved}
-
-### Next Steps
-- [ ] Run `/validation:code-review`
-- [ ] Run `/commit`
-```
-```
+Full content: [`bootstrap/templates/commands/validation/system-review.template.md`](bootstrap/templates/commands/validation/system-review.template.md).
+Compares plan vs execution report, classifies divergences, and proposes exact text to improve CLAUDE.md and the PIV commands.
 
 #### `.claude/commands/validation/validate.md`
 
@@ -1626,6 +1404,7 @@ Commands in `.claude/commands/` become slash commands (skills):
 | `/validation:code-review` | Pre-commit review |
 | `/validation:code-review-fix` | Auto-fix review issues |
 | `/validation:execution-report` | Generate implementation report |
+| `/validation:system-review` | Review plan vs execution, propose process improvements |
 | `/github_bug_fix:rca` | Root cause analysis |
 | `/github_bug_fix:implement-fix` | Implement bug fix |
 | `/commit` | Create conventional commit |
