@@ -223,6 +223,10 @@ Contributions welcome! Areas for improvement:
 - Better brownfield detection
 - CI/CD integration commands
 
+## Credits
+
+The PIV loop (Prime → Plan → Execute → Validate) and its commands (`prime`, `plan-feature`, `execute`, `system-review`, `rca`, `implement-fix`, `create-prd` and others) are adapted from [Cole Medin](https://github.com/coleam00)'s work, originally published in [coleam00/habit-tracker](https://github.com/coleam00/habit-tracker) for the Dynamous agentic coding course.
+
 ## License
 
 MIT
