@@ -46,7 +46,8 @@ claude-setup-template/
         │   │   ├── validate.template.md
         │   │   ├── code-review.template.md
         │   │   ├── code-review-fix.template.md
-        │   │   └── execution-report.template.md
+        │   │   ├── execution-report.template.md
+        │   │   └── system-review.template.md
         │   ├── github_bug_fix/     # Bug investigation & fix
         │   │   ├── rca.template.md
         │   │   └── implement-fix.template.md
@@ -104,7 +105,7 @@ The process is driven by `bootstrap/SKILL.md` (5 phases):
 
 ## File Counts
 
-- 13 command templates in `bootstrap/templates/commands/`
+- 14 command templates in `bootstrap/templates/commands/`
 - 7 skill templates in `bootstrap/templates/skills/` (folder-based)
 - 2 agent templates in `bootstrap/templates/agents/`
 - 3 CLAUDE.md templates in `bootstrap/templates/claude-md/`

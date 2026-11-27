@@ -88,6 +88,7 @@ After setup, these slash commands are available:
 | `/core_piv_loop:execute` | Execute a plan |
 | `/validation:validate` | Run tests, lint, build |
 | `/validation:code-review` | Pre-commit code review |
+| `/validation:system-review` | Review plan vs execution, propose process improvements |
 | `/github_bug_fix:rca` | Root cause analysis |
 | `/github_bug_fix:implement-fix` | Implement bug fix |
 | `/commit` | Create conventional commit |
@@ -105,7 +106,8 @@ After setup, these slash commands are available:
 # 3. Review the plan
 # (Check .agents/plans/add-user-authentication.md)
 
-# 4. Execute the plan
+# 4. Clear the session, then execute the plan with fresh context
+/clear
 /core_piv_loop:execute .agents/plans/add-user-authentication.md
 
 # 5. Validate
@@ -220,6 +222,10 @@ Contributions welcome! Areas for improvement:
 - More specialized skills
 - Better brownfield detection
 - CI/CD integration commands
+
+## Credits
+
+The PIV loop (Prime → Plan → Execute → Validate) and its commands (`prime`, `plan-feature`, `execute`, `system-review`, `rca`, `implement-fix`, `create-prd` and others) are adapted from [Cole Medin](https://github.com/coleam00)'s work, originally published in [coleam00/habit-tracker](https://github.com/coleam00/habit-tracker) for the Dynamous agentic coding course.
 
 ## License
 
